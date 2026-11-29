@@ -91,8 +91,6 @@ class AddDefaultImage extends Component
                 $realPath,
                 $manager->encode($image, 'image/webp', quality: 85)
             );
-            //Store the original default size image
-            $realPath = $path->storeAs('images', $defaultImageName, 'public');
             //Using intervention package to resize and encode to webP
             $image_320x320 = $manager->read(storage_path("app/public/{$realPath}"))->scaleDown(width: 320)->encode(new WebpEncoder(quality: 80));
             $image_400x400 = $manager->read(storage_path("app/public/{$realPath}"))->scaleDown(width: 400)->encode(new WebpEncoder(quality: 80));
