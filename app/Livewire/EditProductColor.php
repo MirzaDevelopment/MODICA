@@ -68,10 +68,11 @@ class EditProductColor extends Component
         session(['tenantSlug' => $this->tenant]);//To prevent duplicates in view
         $defaultImage = $this->tenant->default_image_id !== null
             ? $this->tenant->defaultImage
-            : Image::where('image_320x320', 'like', '%'.$this->tenant->slug.'%')
+            : Image::where('image_320x320', 'like', '%default%')
             ->orderBy('created_at', 'asc')
             ->first();
         $this->imagePath = $defaultImage->image_path;
+        
     }
 
 
@@ -156,7 +157,7 @@ class EditProductColor extends Component
                     //Image is copied to the same path but with different name
                     $defaultImageName = "default-". $this->tenant->slug. $key . ".webp";
 
-                    $originalImagePath = storage_path('app/public/images/320x320/default-'.$this->tenant->slug.'.webp');
+                    $originalImagePath = storage_path('app/public/'.$this->imagePath);
 
 
                     $newImagePath = storage_path('app/public/images/320x320/' . $defaultImageName);
@@ -167,7 +168,8 @@ class EditProductColor extends Component
 
                     //Finally corresponding entries are created in database
                     $imageIdArray[] = Image::create([
-                        'image_path' =>  $this->imagePath, //Default image size
+                        'image_type' =>  "default", //Default image size
+                        'image_path' =>  $this->imagePath.$key, //Default image size
                         'image_320x320' => 'images/320x320/' . $defaultImageName,
                         'image_400x400' => 'images/400x400/' . $defaultImageName,
                         'image_800x800' => 'images/800x800/' . $defaultImageName,
@@ -209,7 +211,7 @@ class EditProductColor extends Component
                         ->value('category_image_id');
                 }
 
-                //Removing the leftover entries from category_images tables in database when color is removed
+                //Removing the leftover entries from disc when color is removed
                 $obsoleteImageOnDisk = Image::find($imageId);
                 foreach ($obsoleteImageOnDisk as $obsoleteImageOnDiskPiece) {
                     if (Storage::disk('public')->exists($obsoleteImageOnDiskPiece->image_320x320)) {
@@ -221,7 +223,6 @@ class EditProductColor extends Component
                             Storage::disk('public')->delete($obsoleteImageOnDiskPiece->image_1200x1200);
                         } else {
                             Storage::disk('public')->delete($obsoleteImageOnDiskPiece->image_320x320);
-                            //Deleting default image leftover in db
 
                         }
                     }

@@ -89,7 +89,7 @@ class AddDefaultImage extends Component
             // Store the converted WebP image
             Storage::disk('public')->put(
                 $realPath,
-                $manager->encode($image, 'image/webp', quality: 85)
+                (string) $image->toWebp(85)
             );
             //Using intervention package to resize and encode to webP
             $image_320x320 = $manager->read(storage_path("app/public/{$realPath}"))->scaleDown(width: 320)->encode(new WebpEncoder(quality: 80));
