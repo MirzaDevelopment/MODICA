@@ -21,7 +21,7 @@
             <hr>
             <p class="font-medium">Odaberite kategoriju i oznaku za vaš proizvod.</p>
             <div class="sm:grid grid-cols-2 gap-6 w-full bg-white">
-                <!--Livewire components for edit product (categories)-->
+                <!--Livewire components for that render each category admin can change-->
                 <livewire:edit-product-material />
                 <livewire:edit-product-type />
                 <livewire:edit-product-heel />
