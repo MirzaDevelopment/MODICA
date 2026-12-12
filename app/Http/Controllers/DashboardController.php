@@ -17,7 +17,6 @@ class DashboardController extends Controller
     {
         // Save tenant slug in session
         $tenant = Auth::user()->tenant()->first();
-
         if ($tenant) {
             session(['tenantSlug' => $tenant->slug]);
         }

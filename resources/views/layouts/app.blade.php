@@ -25,11 +25,13 @@
 <body class="font-sans antialiased">
     @php
     if (Auth::check() && !session()->has('tenantSlug')) {
+        $tenantSlug = Auth::user()->tenant()->first()->slug;
         session([
-            'tenantSlug' => Auth::user()->tenant()->first()->slug
+            'tenantSlug' => $tenantSlug
         ]);
     }
 @endphp
+
     <div class="min-h-screen bg-slate-100">
         @if (session()->has('tenantSlug'))
         @include('layouts.navigation')

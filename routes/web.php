@@ -122,7 +122,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         return view('addproduct');
     })->name('addproduct');
     //Stock management 
-    Route::get('/stock-management/{id}', function () {
+    Route::get('{tenant}/upravljaj-količinama/{id}', function () {
         Gate::authorize('view', Product::class); //Authorisation for admin
         return view('stock-management');
     })->name('stock-management');
