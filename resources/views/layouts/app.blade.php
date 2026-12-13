@@ -24,11 +24,10 @@
 
 <body class="font-sans antialiased">
     @php
-    if (Auth::check() && !session()->has('tenantSlug')) {
+    if (Auth::check()) {
         $tenantSlug = Auth::user()->tenant()->first()->slug;
-        session([
-            'tenantSlug' => $tenantSlug
-        ]);
+
+        session()->put('tenantSlug', $tenantSlug);
     }
 @endphp
 
