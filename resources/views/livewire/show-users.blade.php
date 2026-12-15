@@ -1,4 +1,5 @@
    <div> <!--Livewire frontend component for users search-->
+    @php($tenantSlug = auth()->user()?->tenant?->slug)
        <input class="shadow-sm sm:rounded-lg border-transparent mb-4" type="text" wire:model.live.debounce.300ms="search" placeholder="Pretraži..."></input>
        @error('name') <span class="error">{{ $message }}</span> @enderror
        <section class="pt-10 max-w-[1920px] flex flex-col bg-white overflow-auto shadow-sm sm:rounded-lg sm:p-12 m-auto w-full flex justify-center">
@@ -25,7 +26,7 @@
                    <td wire:click="RowCheckBox({{ $user->id}})" class="p-3 sm:p-6 border border-slate-300">{{ $user->role }}</td>
                    <td wire:click="RowCheckBox({{ $user->id}})" class="p-3 sm:p-6 border border-slate-300">{{$user->created_at}}</td>
                    <td wire:click="RowCheckBox({{ $user->id}})" class="{{ in_array($user->id, $checkBox) ? 'p-3 sm:p-6 border border-slate-300 bg-red-600 text-white ': 'p-3 sm:p-6 border border-slate-300'}}"><button wire:click="deleteUser" class="bg-red-700 text-white font-medium px-5 py-2.5 rounded-lg shadow-sm hover:bg-red-800 transition-colors duration-200 disabled:opacity-5" wire:confirm="Da li želite da stvarno obrišete odabranog korisnika/e?" wire:offline.attr="disabled" type="submit" @if(!in_array($user->id, $checkBox)) disabled @endif>Obriši</button></td> <!--Disabled if offline-->
-                   <td  class="p-3 sm:p-6 border border-slate-300 bg-sky-500 text-white"><a class="bg-sky-600 text-white font-medium px-5 py-2.5 rounded-lg hover:bg-sky-700 transition-colors duration-200 shadow-sm" href="users/{{$user->id}}/edit" wire:navigate>Izmijeni</a></td> <!--Disabled if offline-->
+                   <td  class="p-3 sm:p-6 border border-slate-300 bg-sky-500 text-white"><a class="bg-sky-600 text-white font-medium px-5 py-2.5 rounded-lg hover:bg-sky-700 transition-colors duration-200 shadow-sm" href="{{ route('edituser', ['tenant' => $tenantSlug, 'id'=> $user->id]) }}" wire:navigate>Izmijeni</a></td> <!--Disabled if offline-->
                </tr>
                </input>
                @endforeach

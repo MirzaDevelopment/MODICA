@@ -67,7 +67,7 @@ class UserController extends Controller
     /**
      * Show the form for editing the specified resource (user data).
      */
-    public function edit(string $id):mixed
+    public function edit(string $tenant, string $id):mixed
     {
         $wantedUser = User::find($id);
         $user = auth()->user();

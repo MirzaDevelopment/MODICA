@@ -47,7 +47,6 @@ Route::get('/assets/{filename}', function ($filename) {
 //Product first page route (DEMO)
 Route::get('/demo-prodavnica', function () {
     return view('firstpageDemo');
-
 })->name('firstpageDemo');
 
 //Product first page route 
@@ -68,8 +67,7 @@ Route::get('/registration', function () {
 })->name('tenantregistration');
 
 
-//User management resource route
-Route::resource("users", UserController::class)->only(['store', 'edit', 'update'])->middleware(['auth', 'verified']);
+
 
 /***Route for superadmin***/
 Route::get('/tenants', function () {
@@ -78,8 +76,8 @@ Route::get('/tenants', function () {
 })->middleware(['auth', 'verified'])->name('tenants');
 
 Route::middleware('auth')->group(function () {
-Route::get('superadmin-edit', [ProfileController::class, 'superadminEdit'])->name('profile.superadminedit');
-Route::delete('superadmin-delete', [ProfileController::class, 'superadminDelete'])->name('profile.superadmindestroy');
+    Route::get('superadmin-edit', [ProfileController::class, 'superadminEdit'])->name('profile.superadminedit');
+    Route::delete('superadmin-delete', [ProfileController::class, 'superadminDelete'])->name('profile.superadmindestroy');
 });
 
 /***Custom routes for tenants***/
@@ -98,16 +96,16 @@ Route::middleware(['auth', 'verified'])->group(function () {
     })->name('dashboardusers');
 
     //Livewire users search route
-    Route::get('/korisnici', function () {
+    Route::get('{tenant}/korisnici', function () {
         Gate::authorize('view', User::class); //Authorisation for admin
         return view('users');
     })->name('users');
     //Add user by Admin view (safety route)
-    Route::get('/dodaj-korisnika', function () {
+    Route::get('{tenant}/dodaj-korisnika', function () {
         Gate::authorize('create', User::class); //Authorisation for admin
         return view('adduser');
     })->name('adduser');
-    Route::get('/obrisani-korisnici', function () {
+    Route::get('{tenant}/obrisani-korisnici', function () {
         Gate::authorize('delete', User::class); //Authorisation for admin
         return view('deleted-users');
     })->name('deleted-users');
@@ -116,8 +114,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Gate::authorize('view', Product::class); //Authorisation for admin
         return view('categories');
     })->name('categories');
+
+    //User management resource route
+    Route::resource("users", UserController::class)->only(['store', 'edit', 'update'])->middleware(['auth', 'verified']);
     //Livewire product routes
-    Route::get('{tenant}/dodajproizvod', function () {
+    Route::get('{tenant}/dodaj-proizvod', function () {
         Gate::authorize('create', Product::class); //Authorisation for admin
         return view('addproduct');
     })->name('addproduct');
@@ -157,7 +158,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 Route::middleware('auth')->group(function () {
     Route::get('{tenant}/profil', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('profil', [ProfileController::class, 'update'])->name('profile.update');
-    Route::delete('profil', [ProfileController::class, 'destroy'])->name('profile.destroy'); 
+    Route::delete('profil', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
 require __DIR__ . '/auth.php';
@@ -174,3 +175,8 @@ Route::get('{tenant}/statistika', function () {
 //Google login route
 Route::get('auth/google', [GoogleController::class, 'redirectToGoogle'])->name('google.login');
 Route::get('auth/google/callback', [GoogleController::class, 'handleGoogleCallback']);
+
+
+//Edit user route
+Route::get('{tenant}/izmijeni/{id}', [UserController::class, 'edit'])->middleware(['auth', 'verified'])
+    ->name('edituser');
