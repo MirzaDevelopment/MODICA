@@ -165,7 +165,6 @@ require __DIR__ . '/auth.php';
 
 //Route::get('createAdmin', [CreateAdminController::class, 'createAdmin']); Single use only
 
-
 //Statistics route (planned for tenant)
 Route::get('{tenant}/statistika', function () {
     return view('statistics');
@@ -178,5 +177,5 @@ Route::get('auth/google/callback', [GoogleController::class, 'handleGoogleCallba
 
 
 //Edit user route
-Route::get('{tenant}/izmijeni/{id}', [UserController::class, 'edit'])->middleware(['auth', 'verified'])
+Route::get('{tenant}/izmijeni-korisnika/{id}', [UserController::class, 'edit'])->middleware(['auth', 'verified'])
     ->name('edituser');

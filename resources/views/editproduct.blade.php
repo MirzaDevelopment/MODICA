@@ -19,6 +19,7 @@
     </div>
     <div class="sm:grid grid-cols-2 gap-x-2 lg:grid-cols-4 gap-y-6 w-full px-6 py-4 bg-white overflow-hidden sm:rounded-lg m-auto mt-10 mb-10">
         <!--Livewire components for edit product (general info, price and discounts)-->
+        
         <livewire:edit-product-general-info />
         <livewire:edit-product-price />
         <div class="p-6 mt-10 overflow-auto max-h-[731px] sm:col-span-2 lg2:col-span-1 bg-white sm:grid-cols-subgrid gap-4 border border-gray-200 rounded-lg shadow dark:bg-gray-800 dark:border-gray-700 flex flex-col gap-6">

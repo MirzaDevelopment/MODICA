@@ -5,11 +5,9 @@
             <div class="flex">
                 <!-- Logo -->
                 <div class="mt-1">
-                    <p>Start here to solve issue</p>
                     <a href="{{route('firstpage', ['tenant'=>session('tenantSlug')])}}">
                         <img src="{{ asset('storage/images/melisa_fashion_logo_header.svg') }}" alt="shop-logo" width="180" height="200" class="fill-current text-gray-500" /></a>
                 </div>
-
                 <!-- Navigation Links -->
                 @if(Auth::user()->role=="admin")
                 <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">

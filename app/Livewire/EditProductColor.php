@@ -65,7 +65,7 @@ class EditProductColor extends Component
         }
         //Getting apropriate logged in tenant
         $this->tenant = auth()->user()->tenant;
-        session(['tenantSlug' => $this->tenant]);//To prevent duplicates in view
+        session(['tenantSlug' => $this->tenant->slug]);//To prevent duplicates in view
         $defaultImage = $this->tenant->default_image_id !== null
             ? $this->tenant->defaultImage
             : Image::where('image_320x320', 'like', '%default%')
