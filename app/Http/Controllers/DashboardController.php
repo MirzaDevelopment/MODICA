@@ -15,11 +15,6 @@ class DashboardController extends Controller
     //To display the number of registered users in admin dashboard
     public function countUsersAndProducts()
     {
-        // Save tenant slug in session
-        $tenant = Auth::user()->tenant()->first();
-        if ($tenant) {
-            session(['tenantSlug' => $tenant->slug]);
-        }
         //Active products, users, and questions 
         $usersCount = User::count();
         $productsCount = Product::count();
