@@ -43,7 +43,7 @@
         </a>
 
         @endif
-        <a href="/register" class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+        <a href="{{ route('register',['tenant'=>request()->segment(1)])}}" class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"> 
             Nemate račun? Registrirajte se ovdje
         </a>
     </div>

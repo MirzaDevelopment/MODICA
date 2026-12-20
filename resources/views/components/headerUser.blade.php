@@ -59,7 +59,7 @@
                     </div>
                 </div>
                 <div class="flex flex-col gap-[0.5rem] items-center">
-                    <div class="bg-white text-gray-700 border border-gray-200 rounded-full shadow-lg hover:shadow-xl p-3"> <a href="{{ route('register') }}">
+                    <div class="bg-white text-gray-700 border border-gray-200 rounded-full shadow-lg hover:shadow-xl p-3"> <a href="{{ route('register',['tenant'=>request()->segment(1)])}}">
                             <img class="cursor-pointer w-6 lg:w-10 lg:h-10 h-6" src="{{ asset('storage/images/newuser.svg') }}" alt="messages_icon" width="25" height="25">
                         </a></div>
                     <div>
@@ -144,7 +144,7 @@
                     </div>
                 </div>
                 <div class="flex flex-col gap-[0.5rem] items-center">
-                    <div class="bg-white text-gray-700 border border-gray-200 rounded-full shadow-lg hover:shadow-xl p-3"> <a href="{{ route('register') }}">
+                    <div class="bg-white text-gray-700 border border-gray-200 rounded-full shadow-lg hover:shadow-xl p-3"> <a href="{{ route('register',['tenant'=>request()->segment(1)])}}">
                             <img class="cursor-pointer w-6 lg:w-10 lg:h-10 h-6" src="{{ asset('storage/images/newuser.svg') }}" alt="messages_icon" width="25" height="25">
                         </a></div>
                     <div>

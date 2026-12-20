@@ -12,7 +12,7 @@ use App\Http\Controllers\Auth\VerifyEmailController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('guest')->group(function () {
-    Route::get('register', [RegisteredUserController::class, 'create'])
+    Route::get('{tenant}/registracija', [RegisteredUserController::class, 'create'])
                 ->name('register');
 
     Route::post('register', [RegisteredUserController::class, 'store']);
@@ -20,7 +20,7 @@ Route::middleware('guest')->group(function () {
     Route::get('login', [AuthenticatedSessionController::class, 'create'])
                 ->name('login');
     //User login
-    Route::get('{tenant}/login', [AuthenticatedSessionController::class, 'createLoginUser'])
+    Route::get('{tenant}/prijava', [AuthenticatedSessionController::class, 'createLoginUser'])
                 ->name('loginuser');
 
     Route::post('login', [AuthenticatedSessionController::class, 'store']);

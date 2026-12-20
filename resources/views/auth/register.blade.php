@@ -1,6 +1,6 @@
 <x-guest-layout>
     {!! RecaptchaV3::initJs() !!}
-    <form method="POST" action="{{ route('register') }}">
+    <form method="POST" action="{{ route('register',['tenant'=>request()->segment(1)])}}">
         @csrf
 
         <!-- Name -->
