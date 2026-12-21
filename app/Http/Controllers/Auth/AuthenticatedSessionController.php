@@ -58,17 +58,17 @@ class AuthenticatedSessionController extends Controller
             Auth::guard('web')->logout();
             $request->session()->invalidate();
             $request->session()->regenerateToken();
-            return redirect("{$tenant->slug}/prodavnica");
+            return redirect("{$tenant->slug}");
         } else if (auth()->user()->role == "superadmin" && $tenant == null) {
              Auth::guard('web')->logout();
             $request->session()->invalidate();
             $request->session()->regenerateToken();
             return redirect()->guest("tenants");
         } else {
-             Auth::guard('web')->logout();
+            Auth::guard('web')->logout();
             $request->session()->invalidate();
             $request->session()->regenerateToken();
-            return redirect()->guest("{$tenant->slug}/prodavnica");
+            return redirect()->guest("{$tenant->slug}");
         }
     }
 }

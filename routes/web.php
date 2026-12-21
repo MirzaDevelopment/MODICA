@@ -49,10 +49,6 @@ Route::get('/demo-prodavnica', function () {
     return view('firstpageDemo');
 })->name('firstpageDemo');
 
-//Product first page route 
-Route::get('{tenant}/prodavnica', function () {
-    return view('firstpage');
-})->name('firstpage');
 
 
 //Screenshots route 
@@ -179,3 +175,17 @@ Route::get('auth/google/callback', [GoogleController::class, 'handleGoogleCallba
 //Edit user route
 Route::get('{tenant}/izmijeni-korisnika/{id}', [UserController::class, 'edit'])->middleware(['auth', 'verified'])
     ->name('edituser');
+
+//Product first page route 
+Route::get('{tenant}', function ($tenant) {
+    $tenant = Tenant::where('slug', $tenant)->firstOrFail();
+
+    return view('firstpage', compact('tenant'));
+})->name('firstpage');
+
+
+Route::get('{tenant}/prodavnica', function ($tenant) {
+    $tenant = Tenant::where('slug', $tenant)->firstOrFail();
+
+    return view('firstpage', compact('tenant'));
+})->name('store');

@@ -34,7 +34,7 @@
         @if (request()->is("demo-prodavnica"))
         @include('components.headerDemo') <!-- Demo header with disabled login/register-->
         @elseif (request()->route('tenant') && !Auth::check())
-        @include('components.headerUser')<!-- User header -->
+        @include('components.headerUser')<!-- User (customer) header -->
         @elseif(Auth::check() && Auth::user()->tenant()->exists()) 
         @include('components.header') <!-- Tenant header -->
         @else
