@@ -37,7 +37,12 @@
                 <span class="error text-[#D32F2F] mt-1">{{ $message }}</span>
                 @enderror
                 <label class="font-medium" for="productDiscount">Postavite početni i krajnji datum trajanja vašeg popusta</label>
+                <div class="grid">
+                <label class="opacity-[.25]" for="startDate">
+                    Datum početka popusta
+                </label>
                 <input wire:model.blur="startDate" @if(empty($productDiscount)) class="opacity-[.25]" disabled @endif type="date" @if ($errors->has('startDate')) class="border-[#D32F2F]" @endif id="startDate" name="startDate" value="" min="2018-01-01" />
+                </div>
                 @error('startDate')
                 <!-- Validation failed message -->
                 <span class="error text-[#D32F2F] mt-1">{{ $message }}</span>
@@ -47,17 +52,30 @@
                     {{ session('errorDates') }}
                 </div>
                 @endif
-                <input wire:model.blur="endDate" @if(empty($productDiscount)) class="opacity-[.25]" disabled @endif type="date" @if ($errors->has('endDateName')) class="border-[#D32F2F]" @endif id="endDate" name="endDate" value="" min="2018-01-01" />
+                @if (!$is_discount_unlimited)
+                <div class="grid">
+                <label class="opacity-[.25]" for="endDate">
+                    Datum završetka popusta
+                </label>
+                <input id="endDate" wire:model.blur="endDate" @if(empty($productDiscount)) class="opacity-[.25]" disabled @endif type="date" @if ($errors->has('endDateName')) class="border-[#D32F2F]" @endif id="endDate" name="endDate" value="" min="2018-01-01" />
+                </div>
                 @error('endDate')
                 <!-- Validation failed message -->
                 <span class="error text-[#D32F2F] mt-1">{{ $message }}</span>
                 @enderror
+                @endif
                 <!-- Empty dates if discount is selected message -->
                 @if (session('errorDates'))
                 <div class="text-[#D32F2F] mt-2">
                     {{ session('errorDates') }}
                 </div>
                 @endif
+                <div class="flex items-center gap-2">
+                    <input type="checkbox" id="is_discount_unlimited" class="cursor-pointer" wire:model.live="is_discount_unlimited">
+                    <label for="is_discount_unlimited">
+                        Želim da popust traje neograničeno.
+                    </label>
+                </div>
             </section>
             <!--Select product categories section-->
             <section class="gap-6 p-6 mt-10 max-h-[845px] sm:col-span-2 lg2:col-span-1 bg-white sm:grid-cols-subgrid border border-gray-200 rounded-lg shadow dark:bg-gray-800 dark:border-gray-700 flex flex-col">
@@ -156,9 +174,9 @@
                     ('productImage.'.$index))
                     <div class="ml-auto mr-auto">
                         <p>Pregled slike</p>
-                       
+
                         <img wire:key="{{$index}}" src="{{ $imageField->temporaryUrl()}}" width="200" />
-                        
+
                     </div>
                     @endif
                     @endforeach
@@ -178,7 +196,7 @@
                 <div class="lg:col-span-2 lg2:col-span-1 lg2:col-start-4 lg:col-start-3 lg:row-start-3 row-start-2" x-data="{open:true}">
                     <div class="text-[#721c24] rounded-md bg-[#f8d7da] p-2.5 justify-center" x-show="open" x-on:click.outside="open=false" x-transition>{{$validationFailedExtraMessage}}</div>
                 </div>
-               @endif
+                @endif
                 @if (session('status'))
                 <!-- Moving towards stock management -->
                 <a class="col-start-1 lg:col-span-2 lg:col-start-3 bg-sky-500 lg2:col-start-4 row-start-3 lg:row-start-4 lg2:col-span-1 justify-center inline-flex items-center px-4 py-2 bg-gray-800 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-gray-700 focus:bg-gray-700 active:bg-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition ease-in-out duration-150" href="/stock-management/{{$productId}}" wire:navigate>Ažuriraj broj dostupnih artikala</a>
@@ -217,10 +235,10 @@
                     <!-- div for Images -->
                     <div class="lg2:grid xl:grid flex justify-center gap-x-4 gap-y-4 flex-wrap flex-row content-center lg2:col-span-2 xl:col-span-2 lg2:row-span-3 xl:row-span-3">
                         @foreach ($productImage as $image)
-                        
+
                         <img class="rounded-lg" src="{{$image->temporaryUrl()}}" width="200">
                         <hr class="mt-2 mb-2 hidden lg2:block xl:block">
-                        
+
                         @endforeach
 
                     </div>
@@ -234,7 +252,20 @@
                             <div wire:key="colorRender.{{ $index }}" class="m-1 border-2" wire:key="{{$index}}" style="width: 25px; height: 25px; background-color:{{$bgColor}}; border-radius: 50%;"></div>
                             @else
                             <!-- Using svg icon that represents multiple colors or specific custom design patterns -->
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="24" height="24"><defs><clipPath id="circle"><circle cx="50" cy="50" r="45"/></clipPath></defs><g clip-path="url(#circle)"><rect x="0" y="0" width="50" height="50" fill="#EF4444"/><rect x="50" y="0" width="50" height="50" fill="#FACC15"/><rect x="0" y="50" width="50" height="50" fill="#22C55E"/><rect x="50" y="50" width="50" height="50" fill="#3B82F6"/></g><circle cx="50" cy="50" r="45" fill="none" stroke="#444" stroke-width="4"/></svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="24" height="24">
+                                <defs>
+                                    <clipPath id="circle">
+                                        <circle cx="50" cy="50" r="45" />
+                                    </clipPath>
+                                </defs>
+                                <g clip-path="url(#circle)">
+                                    <rect x="0" y="0" width="50" height="50" fill="#EF4444" />
+                                    <rect x="50" y="0" width="50" height="50" fill="#FACC15" />
+                                    <rect x="0" y="50" width="50" height="50" fill="#22C55E" />
+                                    <rect x="50" y="50" width="50" height="50" fill="#3B82F6" />
+                                </g>
+                                <circle cx="50" cy="50" r="45" fill="none" stroke="#444" stroke-width="4" />
+                            </svg>
                             @endif
                             @endforeach
                         </div>

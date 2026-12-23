@@ -57,6 +57,7 @@ class AddProduct extends Component
     #[Validate]
     public ?string $endDate = null;
     #[Validate]
+    public bool $is_discount_unlimited = false;
     public int $productId; //Used also for routing parameter towards stock management
     public array $colorSelect = [];
     public array $genderSelect = [];
@@ -486,6 +487,7 @@ class AddProduct extends Component
                 'price' => $this->productPrice,
                 'discount' => $this->productDiscount,
                 'start_date' => $this->startDate,
+                'is_discount_unlimited' => $this->is_discount_unlimited,
                 'end_date' => $this->endDate,
             ]);
 

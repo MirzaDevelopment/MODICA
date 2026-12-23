@@ -16,10 +16,12 @@ class Price extends Model
         'discount',
         'start_date',
         'end_date',
+        'is_discount_ulimited',
     ];
 
     protected $casts = [
     'price' => 'decimal:2',
+    'is_discount_unlimited' => 'boolean',
 ];
 
     /***One to one relationship with product***/
