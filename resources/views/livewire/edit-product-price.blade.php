@@ -17,10 +17,13 @@
             <span class="error text-[#D32F2F] mt-1">{{ $message }}</span>
             @enderror
             <label class="font-medium" for="productDiscount">Trenutni početak i kraj popusta cijene.</label>
-            <input id="startDate" wire:model.blur="startDate" @if(empty($productDiscount)) class="opacity-[.25]" disabled @endif type="date" @if ($errors->has('startDate')) class="border-[#D32F2F]" @endif id="startDate" name="startDate" value="" min="2018-01-01" />
-            @if($startDate)<label class="font-medium opacity-[0.25]" for="startDate">Active start date: {{date('d-m-Y', strtotime($startDate))}}</label>@endif
+             <div class="grid">
+                <label class="opacity-[.25]" for="startDate">
+                    Datum početka popusta
+                </label>
+                <input id="startDate" wire:model.blur="startDate" @if(empty($productDiscount)) class="opacity-[.25]" disabled @endif type="date" @if ($errors->has('startDate')) class="border-[#D32F2F]" @endif id="startDate" name="startDate" value="" min="2018-01-01" />
+                </div>
             @error('startDate')
-
             <!-- Validation failed message -->
             <span class="error text-[#D32F2F] mt-1">{{ $message }}</span>
             @enderror
@@ -29,18 +32,30 @@
                 {{ session('errorDates') }}
             </div>
             @endif
+            @if (!$is_discount_unlimited)
+                <div class="grid">
+                <label class="opacity-[.25]" for="endDate">
+                    Datum završetka popusta
+                </label>
             <input id="endDate" wire:model.blur="endDate" @if(empty($productDiscount)) class="opacity-[.25]" disabled @endif type="date" @if ($errors->has('endDateName')) class="border-[#D32F2F]" @endif id="endDate" name="endDate" value="" min="2018-01-01" />
-            @if($startDate)<label class="font-medium opacity-[0.25]" for="endDate">Active end date: {{date('d-m-Y', strtotime($endDate))}}</label>@endif
+            </div>
             @error('endDate')
             <!-- Validation failed message -->
             <span class="error text-[#D32F2F] mt-1">{{ $message }}</span>
             @enderror
+            @endif
             <!-- Empty dates if discount is selected message -->
             @if (session('errorDates'))
             <div class="text-[#D32F2F] mt-2">
                 {{ session('errorDates') }}
             </div>
             @endif
+            <div class="flex items-center gap-2">
+                <input type="checkbox" id="is_discount_unlimited" class="cursor-pointer" wire:model.live="is_discount_unlimited">
+                <label for="is_discount_unlimited">
+                    Želim da popust traje neograničeno.
+                </label>
+            </div>
             <x-primary-button wire:click="editPrice" wire:offline.attr="disabled" wire:loading.attr="disabled" wire:loading.class="opacity-50" class="lg:col-span-2 justify-center col-start-2 lg2:col-start-4">
 
                 {{ __('Promijeni cijenu i popust') }}

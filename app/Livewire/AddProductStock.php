@@ -142,11 +142,11 @@ class AddProductStock extends Component
             $url = route('editproduct', ["tenant"=>$slug,'id' => $id]);
             return redirect()->to($url);
         } else if ($parameter == "search") {
-            $url = route('products', ['id' => $id]);
+            $url = route('products', ["tenant"=>$slug,'id' => $id]);
             return redirect()->to($url);
         } else {
 
-            $url = route('addproduct');
+            $url = route('addproduct',["tenant"=>$slug]);
             return redirect()->to($url);
         }
     }

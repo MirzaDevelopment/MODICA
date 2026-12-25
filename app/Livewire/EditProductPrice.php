@@ -34,6 +34,8 @@ class EditProductPrice extends Component
     #[Validate]
     public ?string $productDiscount;
     #[Validate]
+    public bool $is_discount_unlimited = false;
+    #[Validate]
     public ?string $startDate = null;
     #[Validate]
     public  ?string $endDate = null;
