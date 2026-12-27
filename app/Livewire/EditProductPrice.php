@@ -34,7 +34,7 @@ class EditProductPrice extends Component
     #[Validate]
     public ?string $productDiscount;
     #[Validate]
-    public bool $is_discount_unlimited = false;
+    public bool $isDiscountUnlimited = false;
     #[Validate]
     public ?string $startDate = null;
     #[Validate]
@@ -44,7 +44,6 @@ class EditProductPrice extends Component
     public function mount(Request $request): void
     {
         //Mostly important to show the admin current product data
-
         $this->newProduct = session("newProductModel");
         $this->newPrice = Price::where("product_id", $request->id)->first();
         $this->productPrice = $this->newPrice->price;
@@ -95,23 +94,26 @@ class EditProductPrice extends Component
 
     ];
 
-
+    //Unsetting enddate if unlimited discoutn is schosen
+    public function updatedisDiscountUnlimited(): void
+    {
+      unset($this->endDate);
+    }
 
     //Unsetting date if discount changed
     public function updatedproductDiscount(): void
     {
         unset($this->startDate);
-        unset($this->endDate);
+        
     }
 
     //Edit product price and discount
     public function editPrice(): ?RedirectResponse
     {
-
+        
         if ($this->isUploading) {
             return null; // Prevent further submissions if already uploading
         }
-
         Gate::authorize('create', Price::class);
         $priceArray = ["productPrice", "productDiscount", "startDate", "endDate"];
         foreach ($priceArray as $validate) {
@@ -135,6 +137,7 @@ class EditProductPrice extends Component
                 'discount' => $this->productDiscount = empty($this->productDiscount) ? null : $this->productDiscount,
                 'start_date' => $this->startDate,
                 'end_date' => $this->endDate,
+                'is_discount_unlimited' => (bool) $this->isDiscountUnlimited,
 
             ]);
             //Soft deleting previous price

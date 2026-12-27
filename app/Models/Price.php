@@ -16,7 +16,7 @@ class Price extends Model
         'discount',
         'start_date',
         'end_date',
-        'is_discount_ulimited',
+        'is_discount_unlimited',
     ];
 
     protected $casts = [

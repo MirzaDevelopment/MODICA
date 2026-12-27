@@ -52,7 +52,7 @@
                     {{ session('errorDates') }}
                 </div>
                 @endif
-                @if (!$is_discount_unlimited)
+                @if (!$isDiscountUnlimited)
                 <div class="grid">
                 <label class="opacity-[.25]" for="endDate">
                     Datum završetka popusta
@@ -71,8 +71,8 @@
                 </div>
                 @endif
                 <div class="flex items-center gap-2">
-                    <input type="checkbox" id="is_discount_unlimited" class="cursor-pointer" wire:model.live="is_discount_unlimited">
-                    <label for="is_discount_unlimited">
+                    <input type="checkbox" id="isDiscountUnlimited" class="cursor-pointer" wire:model.live="isDiscountUnlimited">
+                    <label for="isDiscountUnlimited">
                         Želim da popust traje neograničeno.
                     </label>
                 </div>
