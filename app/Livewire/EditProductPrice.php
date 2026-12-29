@@ -4,6 +4,7 @@ This is a backend livewire component mostly used to edit product prices and disc
 - Livewire mount method - which updates class properties with the one active in the database. This is mostly used to show the admin current prices and discounts.
 - Validation rules with corresponding messages.
 - Helper method to unset date value if discount value changes
+- Helper Method to unset the end date of discount if "unending" discount is checked.
 - Method to reset input(edit) fields.
 - Main price edit method wrapped in transaction. 
 - Method to reset input fields.
@@ -94,7 +95,7 @@ class EditProductPrice extends Component
 
     ];
 
-    //Unsetting enddate if unlimited discoutn is schosen
+    //Unsetting end date if unlimited discount is chosen
     public function updatedisDiscountUnlimited(): void
     {
       unset($this->endDate);

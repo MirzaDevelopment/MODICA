@@ -10,7 +10,8 @@ It includes:
 - Method to toggle product preview light box.
 - Helper method to correctly display applied discount for Admin.
 - Helper Method to reset discount precentage to "empty" if price is changed in the mean time.
-Notice - "isUploading" property is used to prevent a submit spam.
+- Helper Method to unset the end date of discount if "unending" discount is checked.
+- Notice: variable "isUploading" property is used to prevent a submit spam.
 */
 
 namespace App\Livewire;
@@ -202,7 +203,7 @@ class AddProduct extends Component
         unset($this->productDiscount);
     }
 
-    //Unsetting enddate if unlimited discoutn is schosen
+    //Unsetting end date if unlimited discount is chosen
     public function updatedisDiscountUnlimited(): void
     {
       unset($this->endDate);
