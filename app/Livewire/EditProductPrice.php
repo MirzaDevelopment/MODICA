@@ -45,8 +45,10 @@ class EditProductPrice extends Component
     public function mount(Request $request): void
     {
         //Mostly important to show the admin current product data
+        
         $this->newProduct = session("newProductModel");
         $this->newPrice = Price::where("product_id", $request->id)->first();
+        $this->isDiscountUnlimited = $this->newPrice->is_discount_unlimited;
         $this->productPrice = $this->newPrice->price;
         $this->productDiscount = $this->newPrice->discount;
         $this->startDate = $this->newPrice->start_date;
@@ -105,6 +107,8 @@ class EditProductPrice extends Component
     public function updatedproductDiscount(): void
     {
         unset($this->startDate);
+        unset($this->endDate);
+        $this->isDiscountUnlimited=false;
         
     }
 
@@ -129,6 +133,8 @@ class EditProductPrice extends Component
 
         if (empty($this->productDiscount)) {
             $this->productDiscount = null;
+            $this->isDiscountUnlimited=false;
+
         }
 
         try {

@@ -51,7 +51,7 @@
             </div>
             @endif
             <div class="flex items-center gap-2">
-                <input type="checkbox" id="isDiscountUnlimited" class="cursor-pointer" wire:model.live="isDiscountUnlimited">
+                <input type="checkbox" id="isDiscountUnlimited" class="cursor-pointer"  wire:model.live="isDiscountUnlimited"/>
                 <label for="isDiscountUnlimited">
                     Želim da popust traje neograničeno.
                 </label>
