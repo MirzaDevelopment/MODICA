@@ -65,7 +65,48 @@ class ShowDiscountedProducts extends Component
 
     public function render()
     {
-        $discountedProducts = Product::with('prices', "images", "colors", "tags", "genders", "materials", "colorsVariant", "sizesVariant")->whereDate('prices.end_date', '>=', Carbon::now())->whereDate("prices.start_date", '<=', Carbon::now())->whereNull("prices.deleted_at")->join("prices", "prices.product_id", "=", "products.id")->join("products_genders", "products_genders.product_id", "=", "products.id")->join("category_genders", "products_genders.category_gender_id", "=", "category_genders.id")->select('products.*',  "price", "end_date", "discount")->distinct(["product_name"])->orderBy($this->sortinator, 'desc')->limit(5)->get();
+        $latestPrices = DB::table('prices as p')
+            ->whereNull('p.deleted_at')
+            ->whereRaw('p.id = (
+        SELECT p2.id
+        FROM prices p2
+        WHERE p2.product_id = p.product_id
+        AND p2.deleted_at IS NULL
+        ORDER BY p2.created_at DESC, p2.id DESC
+        LIMIT 1
+    )')
+            ->where(function ($query) {
+                $query->where(function ($q) {
+                    $q->whereDate('p.end_date', '>=', Carbon::now())
+                        ->whereDate('p.start_date', '<=', Carbon::now());
+                })
+                    ->orWhere('p.is_discount_unlimited', true);
+            });
+
+        $discountedProducts = Product::with(
+            'prices',
+            'images',
+            'colors',
+            'tags',
+            'genders',
+            'materials',
+            'colorsVariant',
+            'sizesVariant'
+        )
+            ->joinSub($latestPrices, 'latest_prices', function ($join) {
+                $join->on('latest_prices.product_id', '=', 'products.id');
+            })
+            ->join("products_genders", "products_genders.product_id", "=", "products.id")
+            ->join("category_genders", "products_genders.category_gender_id", "=", "category_genders.id")
+            ->select(
+                'products.*',
+                'latest_prices.price',
+                'latest_prices.end_date',
+                'latest_prices.discount'
+            )
+            ->orderBy($this->sortinator, 'desc')
+            ->limit(5)
+            ->get();
         return view('livewire.show-discounted-products', ["discountedProducts" => $discountedProducts]);
     }
 }
